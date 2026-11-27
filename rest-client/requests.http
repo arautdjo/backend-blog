@@ -1,0 +1,181 @@
+###### VARIABLES
+
+@baseUrl = http://localhost:3001
+@JwtToken = {{authLogin.response.body.accessToken}}
+
+@postUuid = {{createPostOwned.response.body.id}}
+@postSlug = {{createPostOwned.response.body.slug}}
+@imagePath = {{uploadImage.response.body.url}}
+@imageUrl = {{baseUrl}}{{imagePath}}
+
+
+@userNameForTesting = Pedro Feitosa
+@userEmailForTesting = pedro@feitosa.com
+@userPasswordForTesting = runon07
+@userNewPasswordForTesting = runon07
+
+###### VARIABLES
+
+
+GET {{baseUrl}}
+
+### Auth Login
+# @name authLogin
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+    "email": "{{userEmailForTesting}}",
+    "password": "{{userPasswordForTesting}}"
+    
+}
+
+### Read One User
+# @name readOneUser
+GET {{baseUrl}}/user/123456
+Authorization: Bearer {{JwtToken}}
+
+
+### LE TESTEEE
+# @name testagem
+GET {{baseUrl}}/user/test-error
+
+
+### Create User
+# @name creteUser
+POST {{baseUrl}}/user
+Content-Type: application/json
+# Origin: google.com.br
+
+{
+    "name": "{{userNameForTesting}}",
+    "email": "{{userEmailForTesting}}",
+    "password": "{{userPasswordForTesting}}"
+}
+
+
+
+### Update User
+# @name updateUser
+PATCH  {{baseUrl}}/user/me
+Content-Type: application/json
+Authorization: Bearer {{JwtToken}}
+
+{
+    "name": "{{userNameForTesting}}",
+    "email": "{{userEmailForTesting}}"
+}
+
+
+
+### Update User Password
+# @name updateUserPassword
+PATCH  {{baseUrl}}/user/me/password
+Content-Type: application/json
+Authorization: Bearer {{JwtToken}}
+
+{
+    "currentPassword": "{{userPasswordForTesting}}",
+    "newPassword": "{{userNewPasswordForTesting}}"
+}
+
+
+
+
+### read One USer
+# @name readOneUser
+GET  {{baseUrl}}/user/me
+Authorization: Bearer {{JwtToken}}
+
+
+### so testandagem mesmo
+# @name testOnly
+GET  {{baseUrl}}/user/respondido
+Origin: google.com.br
+
+
+### Delete One USer
+# @name deleteOneUser
+DELETE  {{baseUrl}}/user/me
+Authorization: Bearer {{JwtToken}}
+
+
+
+### Create post owned
+# @name createPostOwned
+POST {{baseUrl}}/post/me
+Content-Type: application/json
+Authorization: Bearer {{JwtToken}}
+
+{
+  "title": "been to gramado",
+  "excerpt": "04/08/2026",
+  "content": "dalhe um texto qualquer aqui ne...",
+  "coverImageUrl": "https://example.com/image2.jpg"
+}
+
+
+
+### Read all post public
+# @name readAllPostPublic
+GET {{baseUrl}}/post/
+
+
+
+### Read one post public
+# @name readOnePostPublic
+GET {{baseUrl}}/post/{{postSlug}}
+
+### Read one post owned...
+# @name readOnePostowned
+GET {{baseUrl}}/post/me/{{postUuid}}
+Authorization: Bearer {{JwtToken}}
+
+
+### Read one post owned...
+# @name readAllPostowned
+
+GET {{baseUrl}}/post/me
+Authorization: Bearer {{JwtToken}}
+
+
+### Update one post owned
+# @name updateOnePostOwned
+PATCH {{baseUrl}}/post/me/{{postUuid}}
+Content-Type: application/json
+Authorization: Bearer {{JwtToken}}
+
+{
+  "title": "##PUB##  ##PUB## ##PUB##",
+  "excerpt": "it is now just 10:30",
+  "content": "of a rainy tusday",
+  "published": true
+}
+
+
+
+### Delete one post owned
+# @name deleteOnePostOwned
+DELETE {{baseUrl}}/post/me/{{postUuid}}
+Authorization: Bearer {{JwtToken}}
+
+
+### Read Image
+# @name readImage
+GET {{imageUrl}}
+
+
+### Upload Image
+# @name uploadImage
+POST {{baseUrl}}/upload
+Authorization: Bearer {{JwtToken}}
+Content-Type: multipart/form-data; boundary=----BryenFormBoundary
+
+------BryenFormBoundary
+Content-Disposition: form-data; name="file"; filename="exemplo.png"
+Content-Type: image/png
+
+< ../dev/images/image.jpeg
+------BryenFormBoundary--
+
+
